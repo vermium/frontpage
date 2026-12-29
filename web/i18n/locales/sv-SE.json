@@ -151,6 +151,7 @@
     "resources": "Servrar och tjänster",
     "resources_note": "Ingår i medlemskapet. Välj det du vill använda.",
     "vm": "En egen virtuell maskin",
+    "yubikey": "YubiKey (i mån av tillgång)",
     "all": "Se alla tjänster"
   },
   "cta": { "title": "Vill du vara med?", "description": "Både privatpersoner och ideella föreningar kan bli medlemmar. Gemenskapen på Fluxer och Discord är gratis." },

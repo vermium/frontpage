@@ -151,6 +151,7 @@
     "resources": "Servers and services",
     "resources_note": "Included in the membership. Use what you need.",
     "vm": "Your own virtual machine",
+    "yubikey": "YubiKey (subject to availability)",
     "all": "See all services"
   },
   "cta": { "title": "Would you like to join?", "description": "Both individuals and non-profit associations can become members. The community on Fluxer and Discord is free." },
