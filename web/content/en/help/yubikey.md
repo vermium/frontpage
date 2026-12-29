@@ -7,6 +7,8 @@ category: resources
 order: 10
 ---
 
+On a Mac you first need to install OpenSSH with `brew install openssh` and open a new terminal.
+
 Plug in the YubiKey and create the key:
 
 ```
