@@ -18,3 +18,5 @@ Touch the key when it blinks. If the key does not support ed25519, run `ssh-keyg
 The public key is in `~/.ssh/id_ed25519_sk.pub` and starts with `sk-ssh-ed25519@openssh.com`. Copy the whole line and put it in `~/.ssh/authorized_keys` on the machine you log in to. The private key stays on the YubiKey.
 
 When you log in, plug in the key and touch it.
+
+You may be asked to choose a PIN the first time and to enter it when you sign in. After eight incorrect attempts in a row the key must be reset, and then every passkey and SSH key on it is gone.
