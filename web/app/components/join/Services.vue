@@ -1,6 +1,6 @@
 <template>
-  <div class="mt-8">
-    <div class="grid gap-3 lg:grid-cols-3 lg:gap-4" role="group">
+  <div class="mt-8" role="group">
+    <div class="grid gap-3 lg:grid-cols-3 lg:gap-4">
       <UCheckbox
         v-for="option in options"
         :key="option.key"
