@@ -1,5 +1,5 @@
 ---
-title: Hur byter jag spegel i Alpine?
+title: Hur byter jag mirror på Alpine?
 description: På 3.24 och äldre byter du ut dl-cdn.alpinelinux.org/alpine. Från 3.25 byter du ut cdn.alpinelinux.org mot mirror.zyner.org/alpine. Kör sedan apk update.
 locale: sv
 slug: alpine

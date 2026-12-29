@@ -1,5 +1,5 @@
 ---
-title: Hur byter jag spegel i Arch Linux?
+title: Hur byter jag mirror på Arch Linux?
 description: Lägg till mirror.zyner.org/archlinux/$repo/os/$arch ovanför de andra Server-raderna. Kör sedan pacman -Syu.
 locale: sv
 slug: arch

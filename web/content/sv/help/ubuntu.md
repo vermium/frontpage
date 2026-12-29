@@ -1,5 +1,5 @@
 ---
-title: Hur byter jag spegel i Ubuntu?
+title: Hur byter jag mirror på Ubuntu?
 description: Byt ut http://archive.ubuntu.com/ubuntu/ mot http://mirror.zyner.org/ubuntu/. En landskod kan stå först, till exempel se.archive.ubuntu.com. Kör sedan apt update.
 locale: sv
 slug: ubuntu

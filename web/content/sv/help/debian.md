@@ -1,5 +1,5 @@
 ---
-title: Hur byter jag spegel i Debian?
+title: Hur byter jag mirror på Debian?
 description: Byt ut deb.debian.org/debian mot mirror.zyner.org/debian. Kör sedan apt update.
 locale: sv
 slug: debian

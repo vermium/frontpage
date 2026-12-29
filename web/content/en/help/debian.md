@@ -1,5 +1,5 @@
 ---
-title: How do I change the mirror in Debian?
+title: How do I change the mirror on Debian?
 description: Replace deb.debian.org/debian with mirror.zyner.org/debian. Then run apt update.
 locale: en
 slug: debian

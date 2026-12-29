@@ -1,5 +1,5 @@
 ---
-title: How do I change the mirror in Alpine?
+title: How do I change the mirror on Alpine?
 description: On 3.24 and older, replace dl-cdn.alpinelinux.org/alpine. From 3.25, replace cdn.alpinelinux.org with mirror.zyner.org/alpine. Then run apk update.
 locale: en
 slug: alpine

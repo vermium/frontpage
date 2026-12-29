@@ -1,5 +1,5 @@
 ---
-title: How do I change the mirror in Ubuntu?
+title: How do I change the mirror on Ubuntu?
 description: Replace http://archive.ubuntu.com/ubuntu/ with http://mirror.zyner.org/ubuntu/. A country code may come first, for example se.archive.ubuntu.com. Then run apt update.
 locale: en
 slug: ubuntu

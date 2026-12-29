@@ -1,5 +1,5 @@
 ---
-title: How do I change the mirror in Arch Linux?
+title: How do I change the mirror on Arch Linux?
 description: Add mirror.zyner.org/archlinux/$repo/os/$arch above the other Server lines. Then run pacman -Syu.
 locale: en
 slug: arch
