@@ -1,6 +1,6 @@
 ---
 title: Hur byter jag spegel i Arch Linux?
-description: Lägg till mirror.zyner.org/archlinux/$repo/os/$arch ovanför de andra Server-raderna. Kör sedan pacman -Syy.
+description: Lägg till mirror.zyner.org/archlinux/$repo/os/$arch ovanför de andra Server-raderna. Kör sedan pacman -Syu.
 locale: sv
 slug: arch
 category: mirror
@@ -15,8 +15,8 @@ Lägg till den här raden ovanför de andra `Server`-raderna:
 Server = https://mirror.zyner.org/archlinux/$repo/os/$arch
 ```
 
-Uppdatera sedan paketlistan:
+Uppdatera sedan systemet:
 
 ```
-sudo pacman -Syy
+sudo pacman -Syu
 ```
