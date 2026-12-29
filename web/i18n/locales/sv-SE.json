@@ -291,10 +291,7 @@
     "yubikeys": {
       "0": "Ingen",
       "1": "En",
-      "2": "Två",
-      "0_help": "Ingen nyckel.",
-      "1_help": "En YubiKey 5C NFC.",
-      "2_help": "Två YubiKey 5C NFC."
+      "2": "Två"
     },
     "distro": "Operativsystem",
     "distro_custom": "Vilket operativsystem?",

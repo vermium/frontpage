@@ -335,7 +335,6 @@ const yubikeys = computed<ChoiceOption<YubiKeyCount>[]>(() =>
   yubikeyIds.map(id => ({
     value: id,
     label: $t(`join.yubikeys.${id}`),
-    description: $t(`join.yubikeys.${id}_help`),
   })),
 )
 

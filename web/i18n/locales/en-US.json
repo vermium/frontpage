@@ -302,10 +302,7 @@
     "yubikeys": {
       "0": "None",
       "1": "One",
-      "2": "Two",
-      "0_help": "No key.",
-      "1_help": "One YubiKey 5C NFC.",
-      "2_help": "Two YubiKey 5C NFC."
+      "2": "Two"
     },
     "distro": "Operating system",
     "distro_custom": "Which operating system?",

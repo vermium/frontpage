@@ -88,7 +88,7 @@ export type PhoneItem = {
 export type ChoiceOption<T extends string | number> = {
   value: T
   label: string
-  description: string
+  description?: string
 }
 
 export type FaqItem = {
