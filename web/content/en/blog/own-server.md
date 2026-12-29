@@ -10,7 +10,7 @@ tags:
   - membership
 ---
 
-Digital sovereignty is more important than ever. More and more companies and organisations are leaving American platforms in favour of European alternatives. Take the next step and have full control over your own data.
+Digital sovereignty is more important than ever. More and more companies and organizations are leaving American platforms in favor of European alternatives. Take the next step and have full control over your own data.
 
 As a member of the non-profit association Zyner you support a community of IT enthusiasts that runs its own infrastructure and promotes open source.
 You also get your own server that you can install any Linux or BSD distribution on. If you are new, the community is happy to help!

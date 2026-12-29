@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url"
 
 const locales = [
-  { code: "en", language: "en-GB", name: "English", flag: "united-kingdom", file: "en-US.json" },
+  { code: "en", language: "en-US", name: "English", flag: "united-states", file: "en-US.json" },
   { code: "sv", language: "sv-SE", name: "Svenska", flag: "sweden", file: "sv-SE.json" },
 ] as const
 
