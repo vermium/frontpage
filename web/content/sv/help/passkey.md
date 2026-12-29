@@ -7,8 +7,8 @@ category: resources
 order: 11
 ---
 
-När en webbplats ber dig lägga till en passkey sätter du i YubiKey. Rör vid nyckeln när den blinkar.
+När en webbplats ber dig lägga till en passkey sätter du i din YubiKey. Rör vid nyckeln när den blinkar.
 
 Nästa gång du loggar in sätter du i nyckeln och rör vid den.
 
-Passkeyn ligger på YubiKey.
+Passkeyn ligger på din YubiKey.
