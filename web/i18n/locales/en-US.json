@@ -298,7 +298,7 @@
     "mailcow_help": "Send and receive email.",
     "idp_help": "File sharing, code and passwords.",
     "yubikey": "YubiKey 5C NFC",
-    "yubikey_help": "We only send them if we have them in stock. It is not guaranteed.",
+    "yubikey_help": "We only send them if we have them in stock, so we cannot promise anything.",
     "yubikeys": {
       "0": "None",
       "1": "One",

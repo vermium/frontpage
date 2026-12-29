@@ -287,7 +287,7 @@
     "mailcow_help": "Skicka och ta emot e-post.",
     "idp_help": "Fildelning, kod och lösenord.",
     "yubikey": "YubiKey 5C NFC",
-    "yubikey_help": "Vi skickar bara om vi har dem i lager. Det är inte säkert.",
+    "yubikey_help": "Vi skickar dem bara om vi har dem i lager, så vi kan inte lova något.",
     "yubikeys": {
       "0": "Ingen",
       "1": "En",
