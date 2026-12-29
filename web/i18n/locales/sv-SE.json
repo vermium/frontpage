@@ -286,6 +286,16 @@
     "vm_step": "Den har 4 trådar, 16 GB minne och 160 GB lagring. Välj operativsystem och hur du vill logga in.",
     "mailcow_help": "Skicka och ta emot e-post.",
     "idp_help": "Fildelning, kod och lösenord.",
+    "yubikey": "YubiKey 5C NFC",
+    "yubikey_help": "Vi skickar bara om vi har dem i lager. Det är inte säkert.",
+    "yubikeys": {
+      "0": "Ingen",
+      "1": "En",
+      "2": "Två",
+      "0_help": "Ingen nyckel.",
+      "1_help": "En YubiKey 5C NFC.",
+      "2_help": "Två YubiKey 5C NFC."
+    },
     "distro": "Operativsystem",
     "distro_custom": "Vilket operativsystem?",
     "distros": {
