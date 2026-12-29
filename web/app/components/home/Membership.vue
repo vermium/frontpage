@@ -61,5 +61,6 @@ const listed = services.slice(0, hasMore ? 3 : 4)
 const resources = computed(() => [
   { icon: "i-ph-hard-drives", label: $t("membership.vm") },
   ...listed.map(({ key, icon }) => ({ icon, label: $t(`services.${key}_title`) })),
+  { icon: "i-ph-fingerprint", label: $t("membership.yubikey") },
 ])
 </script>
