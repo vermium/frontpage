@@ -250,15 +250,11 @@ const values = useState<JoinValues>("join", () => ({
   distroCustom: "",
   mailcow: false,
   idp: false,
-  yubikeys: "0",
+  yubikeys: 0,
 })).value
 
 if (route.query.vm === "1" && step.value === 0) {
   values.vm = true
-}
-
-if (!values.yubikeys) {
-  values.yubikeys = "0"
 }
 
 const typedFields = [
@@ -333,7 +329,7 @@ const options = computed<ServiceOption[]>(() => [
   { key: "idp", icon: "i-ph-key", title: $t("join.idp_name"), help: $t("join.idp_help") },
 ])
 
-const yubikeyIds = ["0", "1", "2"] as const
+const yubikeyIds = [0, 1, 2] as const
 
 const yubikeys = computed<ChoiceOption<YubiKeyCount>[]>(() =>
   yubikeyIds.map(id => ({
@@ -365,7 +361,7 @@ const review = computed(() => {
         ...options.value.map(option => ({ label: option.title, value: values[option.key] ? yes : no })),
         {
           label: $t("join.yubikey"),
-          value: values.yubikeys === "0"
+          value: values.yubikeys === 0
             ? $t("join.yubikeys.0")
             : `${$t(`join.yubikeys.${values.yubikeys}`)}. ${$t("join.yubikey_help")}`,
         },
@@ -703,7 +699,7 @@ async function submit() {
           : null,
         mailcow: values.mailcow,
         idp: values.idp,
-        yubikeys: Number(values.yubikeys),
+        yubikeys: values.yubikeys,
         statutes: true,
         captcha: payload,
       }),

@@ -1,6 +1,6 @@
 export type ServiceKey = "vm" | "mailcow" | "idp"
 export type Login = "ssh" | "password"
-export type YubiKeyCount = "0" | "1" | "2"
+export type YubiKeyCount = 0 | 1 | 2
 export type DistroId = "debian13" | "custom"
 export type Field =
   | "email"
@@ -85,7 +85,7 @@ export type PhoneItem = {
   onSelect: () => void
 }
 
-export type ChoiceOption<T extends string> = {
+export type ChoiceOption<T extends string | number> = {
   value: T
   label: string
   description: string
