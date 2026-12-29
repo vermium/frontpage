@@ -1,0 +1,20 @@
+---
+title: How do I use a YubiKey for SSH?
+description: Create the key with ssh-keygen -t ed25519-sk. The public key is in id_ed25519_sk.pub.
+locale: en
+slug: yubikey
+category: resources
+order: 10
+---
+
+Plug in the YubiKey and create the key:
+
+```
+ssh-keygen -t ed25519-sk
+```
+
+Touch the key when it blinks. If the key does not support ed25519, run `ssh-keygen -t ecdsa-sk` instead. The public key is then called `id_ecdsa_sk.pub`.
+
+The public key is in `~/.ssh/id_ed25519_sk.pub` and starts with `sk-ssh-ed25519@openssh.com`. Copy the whole line and put it in `~/.ssh/authorized_keys` on the machine you log in to. The private key stays on the YubiKey.
+
+When you log in, plug in the key and touch it.
