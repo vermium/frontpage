@@ -18,6 +18,7 @@ ENV NODE_ENV=production
 COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
+COPY --chown=node:node locales ./locales
 LABEL org.opencontainers.image.source="https://github.com/zynerorg/frontpage" \
   org.opencontainers.image.url="https://zyner.org" \
   org.opencontainers.image.licenses="GPL-3.0-only" \
