@@ -11,12 +11,12 @@ order: 12
 
 | Tjänst | Adress |
 | --- | --- |
-| Zipline för fildelning | [share.zyner.org](https://share.zyner.org) |
-| Forgejo för kod | [git.zyner.org](https://git.zyner.org) |
-| Vaultwarden för lösenord | [vault.zyner.org](https://vault.zyner.org) |
-| Mailcow för e-post | [email.zyner.org](https://email.zyner.org) |
+| Fildelning | [share.zyner.org](https://share.zyner.org) |
+| Kod | [git.zyner.org](https://git.zyner.org) |
+| Lösenord | [vault.zyner.org](https://vault.zyner.org) |
+| E-post | [email.zyner.org](https://email.zyner.org) |
 
-Zipline, Forgejo och Vaultwarden använder samma konto. E-post väljer du separat.
+Alla tjänster förutom e-post använder samma konto. E-post väljer du separat.
 
 ## Om du inte är medlem än
 

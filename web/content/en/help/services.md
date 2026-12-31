@@ -11,12 +11,12 @@ order: 12
 
 | Service | Address |
 | --- | --- |
-| Zipline for file sharing | [share.zyner.org](https://share.zyner.org) |
-| Forgejo for code | [git.zyner.org](https://git.zyner.org) |
-| Vaultwarden for passwords | [vault.zyner.org](https://vault.zyner.org) |
-| Mailcow for email | [email.zyner.org](https://email.zyner.org) |
+| File sharing | [share.zyner.org](https://share.zyner.org) |
+| Code | [git.zyner.org](https://git.zyner.org) |
+| Passwords | [vault.zyner.org](https://vault.zyner.org) |
+| Email | [email.zyner.org](https://email.zyner.org) |
 
-Zipline, Forgejo and Vaultwarden use the same account. You choose email separately.
+All services except email use the same account. You choose email separately.
 
 ## If you are not a member yet
 
