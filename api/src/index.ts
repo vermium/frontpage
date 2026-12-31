@@ -7,6 +7,7 @@ import type { Challenge, Solution } from "altcha-lib";
 import { deriveKey } from "altcha-lib/algorithms/pbkdf2";
 import { createTransport } from "nodemailer";
 import { z } from "zod";
+import { fortnoxCustomerCsv } from "./fortnox-customer.js";
 
 const portRaw = process.env.PORT?.trim();
 const smtpPortRaw = process.env.SMTP_PORT?.trim();
@@ -349,6 +350,8 @@ createServer(async (request, response) => {
     `YubiKey 5C NFC: ${body.yubikeys === 0 ? "nej" : `${body.yubikeys} (om lager finns)`}`,
     "",
     "Stadgarna godkändes genom att ansökan skickades.",
+    "",
+    "CSV för import till Fortnox kundregister bifogas.",
   );
 
   try {
@@ -358,6 +361,13 @@ createServer(async (request, response) => {
       replyTo: body.email,
       subject: `Medlemsansökan från ${name}`,
       text: lines.join("\n"),
+      attachments: [
+        {
+          filename: "fortnox-kund.csv",
+          content: fortnoxCustomerCsv(body),
+          contentType: "text/csv; charset=utf-8",
+        },
+      ],
     });
   } catch {
     console.error("membership mail failed");
