@@ -1,4 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createChallenge, randomInt, verifySolution } from "altcha-lib";
 import type { Challenge, Solution } from "altcha-lib";
 import { deriveKey } from "altcha-lib/algorithms/pbkdf2";
@@ -107,12 +110,63 @@ const application = z.object({
   idp: z.boolean("idp is required"),
   yubikeys: z.union([z.literal(0), z.literal(1), z.literal(2)], "yubikeys is invalid"),
   statutes: z.literal(true, "statutes must be accepted"),
+  locale: z
+    .string()
+    .trim()
+    .regex(/^[a-z]{2,3}$/, "locale is invalid"),
   captcha: z
     .string()
     .trim()
     .min(1, "captcha is required")
     .max(8192, "captcha is required"),
 });
+
+const confirmationMessage = z
+  .object({
+    subject: z.string().trim().min(1),
+    text: z.string().trim().min(1),
+  })
+  .refine((message) => message.text.includes("{name}"), "text must include {name}");
+
+const localesDir = fileURLToPath(new URL("../locales", import.meta.url));
+const confirmations = new Map<string, { subject: string; text: string }>();
+
+for (const file of readdirSync(localesDir)) {
+  if (!/^[a-z]{2,3}\.json$/.test(file)) continue;
+
+  let input: unknown;
+
+  try {
+    input = JSON.parse(readFileSync(join(localesDir, file), "utf8"));
+  } catch {
+    throw new Error(`Invalid confirmation locale ${file}: invalid json`);
+  }
+
+  const parsed = confirmationMessage.safeParse(input);
+
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid confirmation locale ${file}: ${parsed.error.issues[0]?.message ?? "invalid"}`,
+    );
+  }
+
+  confirmations.set(file.slice(0, -".json".length), parsed.data);
+}
+
+const englishConfirmation = confirmations.get("en");
+
+if (!englishConfirmation) throw new Error("Missing English confirmation locale");
+
+const fallbackConfirmation = englishConfirmation;
+
+function memberConfirmation(locale: string, name: string) {
+  const message = confirmations.get(locale) ?? fallbackConfirmation;
+
+  return {
+    subject: message.subject,
+    text: message.text.replaceAll("{name}", () => name),
+  };
+}
 
 const usedCaptchas = new Set<string>();
 
@@ -312,26 +366,15 @@ createServer(async (request, response) => {
     return;
   }
 
+  const confirmation = memberConfirmation(body.locale, name);
+
   try {
     await transport.sendMail({
       from: smtpFrom,
       to: body.email,
       replyTo: "styrelsen@zyner.org",
-      subject: "Din medlemsansökan har tagits emot / We have received your application",
-      text: [
-        `Hej ${name},`,
-        "",
-        "Tack för din medlemsansökan till Zyner. Vi har tagit emot den.",
-        "",
-        "Om du har frågor är du välkommen att svara på det här meddelandet.",
-        "",
-        "Thank you for applying to become a member of Zyner. We have received your application.",
-        "",
-        "If you have any questions, you are welcome to reply to this email.",
-        "",
-        "Med vänliga hälsningar,",
-        "Zyner",
-      ].join("\n"),
+      subject: confirmation.subject,
+      text: confirmation.text,
     });
   } catch {
     console.error("membership confirmation mail failed");

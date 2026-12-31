@@ -25,6 +25,7 @@ The languages are listed at the top of `web/nuxt.config.ts`. To add one:
 1. Add a line to the list. `code` is used in addresses (`/de/blog`) and `language` is the full tag for dates and search engines (`de-DE`).
 2. Add the file to `web/i18n/locales`. Texts that are missing are shown in English.
 3. Add posts and help articles in `web/content/de` with `locale: de`. Use the same `slug` as in the other languages.
+4. Add the membership email in `api/locales`, named after the `code`, for example `api/locales/de.json`. It needs a `subject` and a `text`, and the text must contain `{name}`. A language without this file is sent in English.
 
 A post or help article that is not translated is shown in English, or in another language if there is no English version, with a note about it. The statutes are only in Swedish.
 

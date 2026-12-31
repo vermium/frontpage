@@ -700,6 +700,7 @@ async function submit() {
         idp: values.idp,
         yubikeys: values.yubikeys,
         statutes: true,
+        locale: locale.value,
         captcha: payload,
       }),
     })
