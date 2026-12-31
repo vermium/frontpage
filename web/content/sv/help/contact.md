@@ -10,7 +10,7 @@ order: 12
 | Det gäller | Kontakt |
 | --- | --- |
 | Medlemskap, avgifter och styrelsen | [styrelsen@zyner.org](mailto:styrelsen@zyner.org) |
-| Virtuella maskiner, tjänster, nätverk och speglar | [ops@zyner.org](mailto:ops@zyner.org) |
+| Virtuella maskiner, tjänster, nätverk och mirror | [ops@zyner.org](mailto:ops@zyner.org) |
 | Annat | [support@zyner.org](mailto:support@zyner.org) |
 
 Du kan också ringa [010-808 63 53](tel:+46108086353).

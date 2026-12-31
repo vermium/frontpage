@@ -71,7 +71,7 @@
     "tags": {
       "hosting": "Infrastruktur",
       "membership": "Medlemskap",
-      "mirror": "Spegel"
+      "mirror": "Mirror"
     },
     "share": "Dela",
     "copied": "Kopierad",
@@ -174,7 +174,7 @@
     },
     "f4": {
       "title": "Använder fri mjukvara",
-      "subtitle": "Våra tjänster bygger på den, och vi speglar Linuxdistributioner."
+      "subtitle": "Våra tjänster bygger på den, och vi har en mirror av Linuxdistributioner."
     }
   },
   "vm": {
