@@ -13,7 +13,8 @@
     "settings": "Settings",
     "skip": "Skip to content",
     "main": "Main menu",
-    "help": "Help"
+    "help": "Help",
+    "services": "Services"
   },
   "footer": {
     "org": "Org. no. {number}",

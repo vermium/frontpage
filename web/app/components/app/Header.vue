@@ -19,6 +19,26 @@
 
     <nav :aria-label="$t('nav.main')">
       <ul class="flex items-center gap-8">
+        <li>
+          <UDropdownMenu
+            :content="{ align: 'start' }"
+            :external-icon="false"
+            :items="serviceItems"
+            :modal="false"
+            :ui="{ content: 'min-w-64', item: 'items-center gap-3 px-2.5 py-2', itemDescription: 'text-toned' }"
+          >
+            <template #default="{ open }">
+              <button
+                :aria-expanded="open"
+                class="type-small flex h-10 items-center gap-1 text-toned hover:text-highlighted"
+                type="button"
+              >
+                {{ $t("nav.services") }}
+                <UIcon class="size-4 transition-transform duration-200" :class="open ? 'rotate-180' : undefined" name="i-ph-caret-down" />
+              </button>
+            </template>
+          </UDropdownMenu>
+        </li>
         <li v-for="item in items" :key="item.to">
           <ULink
             :aria-current="item.active ? 'page' : undefined"
@@ -59,7 +79,43 @@
     <template #body>
       <nav :aria-label="$t('nav.main')">
         <ul class="divide-y divide-default border-b border-default">
-          <li v-for="item in menuItems" :key="item.to">
+          <li>
+            <ULink
+              :aria-current="home.active ? 'page' : undefined"
+              class="flex h-12 items-center text-[1.0625rem]"
+              :class="home.active ? 'text-primary' : 'text-highlighted'"
+              raw
+              :to="home.to"
+            >
+              {{ home.label }}
+            </ULink>
+          </li>
+          <li>
+            <details class="group">
+              <summary class="flex h-12 cursor-default list-none items-center justify-between text-[1.0625rem] text-highlighted [&::-webkit-details-marker]:hidden">
+                {{ $t("nav.services") }}
+                <UIcon class="size-5 transition-transform duration-200 group-open:rotate-180" name="i-ph-caret-down" />
+              </summary>
+              <ul class="pb-3">
+                <li v-for="service in services" :key="service.host">
+                  <ULink
+                    class="flex items-center gap-3 py-2 text-highlighted"
+                    raw
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    :to="`https://${service.host}`"
+                  >
+                    <UIcon class="size-5 shrink-0 text-muted" :name="service.icon" />
+                    <span class="min-w-0">
+                      <span class="block">{{ $t(`services.${service.key}_title`) }}</span>
+                      <span class="type-small block text-toned">{{ service.host }}<span class="sr-only"> {{ $t("join.new_tab") }}</span></span>
+                    </span>
+                  </ULink>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li v-for="item in items" :key="item.to">
             <ULink
               :aria-current="item.active ? 'page' : undefined"
               class="flex h-12 items-center text-[1.0625rem]"
@@ -170,6 +226,15 @@ function isActive(section: string) {
   return new RegExp(`^${section}(-|_|$)`).test(String(route.name ?? ""))
 }
 
+const serviceItems = computed(() => services.map(service => ({
+  label: $t(`services.${service.key}_title`),
+  description: service.host,
+  icon: service.icon,
+  to: `https://${service.host}`,
+  target: "_blank",
+  rel: "noopener noreferrer",
+})))
+
 const items = computed(() => {
   const blog = localePath("/blog")
 
@@ -181,8 +246,9 @@ const items = computed(() => {
   ]
 })
 
-const menuItems = computed(() => [
-  { label: $t("nav.home"), to: localePath("/"), active: isActive("index") },
-  ...items.value,
-])
+const home = computed(() => ({
+  label: $t("nav.home"),
+  to: localePath("/"),
+  active: isActive("index"),
+}))
 </script>
