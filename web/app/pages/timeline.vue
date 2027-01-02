@@ -171,7 +171,7 @@ const milestones = computed<TimelineItem[]>(() => [
   },
   {
     id: "website",
-    date: "2026-12-16",
+    date: "2026-12-29",
     text: $t("timeline.website"),
     icon: "i-ph-globe",
     image: "i-ph-browser-fill",
